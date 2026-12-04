@@ -17,6 +17,7 @@ from Src.Logics.tbs_service import tbs_service
 from Src.Core.event_type import event_type
 from Src.Logics.observer import observer
 from Src.Logics.log_service import log_service
+from Src.Logics.recipe_service import recipe_service
 
 storage = storage_manager()
 factory = report_factory()
@@ -24,6 +25,7 @@ converter = convert_factory()
 service = reference_service(storage)
 tbs = tbs_service(storage)
 logger = log_service("app.log")
+recipe_cleanup = recipe_service(storage)
 
 api = connexion.FlaskApp(__name__, specification_dir="./")
 app = api.app
