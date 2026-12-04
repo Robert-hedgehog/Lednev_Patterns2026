@@ -43,6 +43,11 @@ class event_type:
     def web_request() -> str:
         """Событие вызова Web-метода."""
         return "web_request"
+    
+    @staticmethod
+    def recipe_cleanup() -> str:
+        """Очистка состава рецепта при удалении номенклатуры."""
+        return "recipe_cleanup"
 
     @staticmethod
     def events() -> Dict[str, str]:

@@ -12,8 +12,9 @@ class observer:
     def add(source: abstract_observable) -> None:
         """Добавить подписчика под наблюдение."""
         validator.validate(source, abstract_observable)
-        if source not in observer.handlers:
-            observer.handlers.append(source)
+        if any(handler == source or type(handler) is type(source) for handler in observer.handlers):
+            return
+        observer.handlers.append(source)
 
     @staticmethod
     def delete(source: abstract_observable) -> None:
