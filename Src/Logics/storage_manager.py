@@ -332,3 +332,7 @@ class storage_manager(abstract_manager):
             {"operation": "add_transaction", "id": str(item.id), "quantity": item.quantity},
         )
         self.__version += 1
+
+    def touch_version(self) -> None:
+        """Обновление версии состояния хранилища."""
+        self.__version += 1
